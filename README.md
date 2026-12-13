@@ -48,3 +48,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 Open [the test page](http://127.0.0.1:8000/tests/browser.html). It exercises the rendered choices, keyboard controls, fixation, quiz scoring and different screen widths. Stop the server with **Ctrl+C**. The visualizer itself can be opened directly from disk.
 
 See [Contributing](CONTRIBUTING.md) for the review process and [the change log](CHANGELOG.md) for development status. Maintained by [@weloscode](https://github.com/weloscode).
+
+## License
+
+Nine Gaze is available under the [MIT License](LICENSE).
