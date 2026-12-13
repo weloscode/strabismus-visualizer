@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nine Gaze · Strabismus Visualizer</title>
+  <meta name="description" content="Compare eye alignment across nine directions of gaze in an offline teaching model.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:,">
+  <script defer src="src/model.js"></script>
+  <script defer src="src/eyes.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap mast">
+      <div class="brand">
+        <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden="true">
+          <rect width="40" height="40" rx="12" fill="#102739"/>
+          <path d="M7 20Q20 3 33 20Q20 37 7 20Z" stroke="#88ead4" stroke-width="2" fill="none"/>
+          <circle cx="20" cy="20" r="5" fill="#88ead4"/>
+        </svg>
+        <div><h1>Nine Gaze</h1><span>Strabismus visualizer</span></div>
+      </div>
+      <div class="seg modes" role="group" aria-label="Mode">
+        <button id="explore" aria-pressed="true">Explore</button>
+        <button id="quiz" aria-pressed="false">Self-check</button>
+      </div>
+      <button class="plain" id="guide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>Guide</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>Enable JavaScript to explore the eye positions.</noscript>
+    <div id="layout">
+      <section class="view" aria-label="Eye movements">
+        <div class="toolbar">
+          <p class="live"><span aria-hidden="true"></span>Examiner view</p>
+          <div class="seg views" role="group" aria-label="View">
+            <button id="one" aria-pressed="true">Single</button>
+            <button id="all" aria-pressed="false"><svg viewBox="0 0 18 18" aria-hidden="true" fill="currentColor" stroke="none"><path d="M1 1h4v4H1zM7 1h4v4H7zM13 1h4v4h-4zM1 7h4v4H1zM7 7h4v4H7zM13 7h4v4h-4zM1 13h4v4H1zM7 13h4v4H7zM13 13h4v4h-4z"/></svg>All nine</button>
+          </div>
+        </div>
+        <div id="single">
+          <div class="caption"><span>Right eye <b>OD</b></span><span>Left eye <b>OS</b></span></div>
+          <canvas width="860" height="250" id="eyes" role="img" aria-label="Gaze model"></canvas>
+          <p id="gazeName"></p>
+        </div>
+        <div id="grid" hidden></div>
+        <div class="tools">
+          <label><input id="rings" type="checkbox"> <span>Show alignment targets</span></label>
+          <button id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></svg>Reset</button>
+        </div>
+      </section>
+      <aside aria-label="Model controls">
+        <div id="setup">
+          <label class="label" for="pattern">Pattern</label>
+          <select id="pattern"></select>
+          <div id="sides">
+            <p class="label" id="sideLabel">Affected eye</p>
+            <div class="seg sides" role="group" aria-labelledby="sideLabel">
+              <button id="right" aria-pressed="true">Right <span>OD</span></button>
+              <button id="left" aria-pressed="false">Left <span>OS</span></button>
+            </div>
+          </div>
+        </div>
+        <div id="challenge" hidden>
+          <p id="count" class="tag"></p>
+          <h2 id="prompt" tabindex="-1">Which pattern is this?</h2>
+          <p>Look in several directions. The eyes may align in some positions.</p>
+        </div>
+        <div id="pad">
+          <h2>Patient’s gaze</h2>
+          <div class="directions"><span>← Right</span><span>Left →</span></div>
+          <div id="keys" role="group" aria-label="Choose a gaze direction"></div>
+          <p class="tip">Use the arrow keys or select a direction.</p>
+        </div>
+      </aside>
+      <section id="lesson" class="lesson">
+        <div aria-live="polite">
+          <p class="tag" id="eyebrow">What to notice</p>
+          <h2 id="title"></h2>
+          <p id="explanation"></p>
+        </div>
+        <button class="action" id="try"></button>
+      </section>
+      <section id="answers" class="lesson" hidden>
+        <div id="choices" role="group" aria-label="Choose the matching teaching pattern"></div>
+        <div id="result" hidden>
+          <div aria-live="polite"><p id="feedback" class="tag"></p><h2 id="answerTitle"></h2><p id="reason"></p></div>
+          <button id="next" class="action"></button>
+        </div>
+      </section>
+    </div>
+    <footer>
+      <p>Illustrative model for education only. Clinical review pending.</p>
+      <button class="plain" id="sources">Sources &amp; limits <span aria-hidden="true">↗</span></button>
+    </footer>
+  </main>
+  <dialog id="info" aria-labelledby="infoTitle">
+    <form method="dialog"><button aria-label="Close guide" class="close">×</button></form>
+    <p class="tag">Nine Gaze</p>
+    <h2 id="infoTitle">Reading the model</h2>
+    <p>You face the patient. Their right eye (OD) appears on your left. Directions are named from the patient’s point of view. Primary gaze means looking straight ahead.</p>
+    <p>Start with a right sixth nerve palsy. Compare the two horizontal directions. Turn on the dashed targets to see where the pupil centers would lie if both eyes were aligned.</p>
+    <p>For esotropia and exotropia, choose which eye holds fixation. For sixth nerve palsy and Brown syndrome, choose the affected eye. The other eye follows the target.</p>
+    <p>Select <strong>All nine</strong> for a contact sheet. Choose a view to enlarge it. Arrow keys move across the grid. Press <kbd>Home</kbd> to return to primary gaze.</p>
+    <h3>Sources and limits</h3>
+    <p>The examples illustrate selected features. Angles are chosen for visibility. They cannot predict an individual examination, confirm a diagnosis or guide treatment. Reflections are decorative.</p>
+    <p>Background reading from the American Association for Pediatric Ophthalmology and Strabismus</p>
+    <ul>
+      <li><a href="https://patients.aapos.org/glossary/esotropia" target="_blank" rel="noreferrer">Esotropia</a></li>
+      <li><a href="https://www.aapos.org/glossary/exotropia" target="_blank" rel="noreferrer">Exotropia</a></li>
+      <li><a href="https://www.aapos.org/glossary/sixth-nerve-palsy" target="_blank" rel="noreferrer">Sixth nerve palsy</a></li>
+      <li><a href="https://www.aapos.org/glossary/brown-syndrome" target="_blank" rel="noreferrer">Brown syndrome</a></li>
+    </ul>
+    <p>Everything runs on this device. Only the reading links require internet access.</p>
+  </dialog>
+  <p class="sr" id="spoken" role="status"></p>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Nine Gaze · Browser checks</title>
+<style>body{font:16px system-ui}iframe{height:850px;border:1px solid #acb}pre{white-space:pre-wrap}</style>
+<h1>Nine Gaze browser checks</h1>
+<pre role="status" id="log">Running…</pre>
+<iframe title="Isolated test view" width="1280" src="../index.html"></iframe>
+<script>
+  const log = document.querySelector('#log');
+  const frame = document.querySelector('iframe');
+  const tick = () => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)));
+  const ok = (v, why) => { if (!v) throw new Error(why); };
+  function line(s) { log.textContent += '\n' + s; }
+  frame.onload = async function () {
+    try {
+      if (!frame.contentDocument) throw new Error('Serve the repository on localhost before running browser checks.');
+      const w = frame.contentWindow, d = frame.contentDocument;
+      const el = id => d.getElementById(id);
+      const click = id => el(id).click();
+      const down = key => d.dispatchEvent(new w.KeyboardEvent('keydown', {key}));
+      const select = id => {
+        el('pattern').value = id;
+        el('pattern').dispatchEvent(new w.Event('change'));
+      };
+      await tick();
+      const {patterns, gazes} = w.NineGaze;
+      const buttons = [...el('keys').children];
+      ok(buttons.length === 9 && el('grid').children.length === 9, 'Missing gaze positions');
+      for (const id of Object.keys(patterns)) {
+        select(id);
+        for (const side of id === 'straight' ? ['right'] : ['left','right']) {
+          if (id !== 'straight') click(side);
+          buttons.forEach((b,i) => {
+            b.click();
+            ok(el('gazeName').textContent === gazes[i].name + ' gaze','Direction label mismatch');
+            ok(b.getAttribute('aria-pressed') === 'true','Active key mismatch');
+          });
+          click('all');
+          const images = [...el('grid').querySelectorAll('canvas')].map(c => c.toDataURL());
+          ok(new Set(images).size === 9 && images.every(s=>s.length>1000),'Non-distinct or blank views');
+          el('grid').children[4].click();
+          ok(!el('single').hidden && el('gazeName').textContent === 'Primary gaze','Enlarge failed');
+        }
+      }
+      line('PASS · 81 gaze selections across nine configurations, including rendered contact sheets');
+      select('eso'); click('left'); click('rings');
+      ok(el('spoken').textContent.includes('right eye'),'Fixation swap');
+      down('ArrowLeft'); down('ArrowUp');
+      ok(el('gazeName').textContent === 'Up and right gaze','Arrow directions');
+      down('Home');
+      ok(el('gazeName').textContent === 'Primary gaze','Home shortcut');
+      click('guide');
+      ok(el('info').open,'Guide');
+      down('ArrowUp');
+      ok(el('gazeName').textContent === 'Primary gaze','Background control while modal');
+      el('info').close();
+      line('PASS · fixation, keyboard, guide and return');
+      click('quiz');
+      for (let i=0; i<5; i++) {
+        ok(el('setup').hidden && el('lesson').hidden,'Visible clue');
+        const correct = i !== 2;
+        const name = el('pattern').selectedOptions[0].textContent;
+        [...el('choices').children].find(b => (b.textContent === name) === correct).click();
+        ok(!el('result').hidden && el('answerTitle').textContent.includes(name),'Feedback');
+        click('next');
+      }
+      ok(el('answerTitle').textContent === '4 of 5 matched','Score');
+      click('next'); click('explore');
+      ok(el('rings').checked && el('pattern').value === 'eso','Explore state lost');
+      click('reset');
+      ok(!el('rings').checked && el('pattern').value==='sixth','Reset');
+      line('PASS · correct and incorrect answers, result, retry, saved Explore view and reset');
+      for (const width of [320, 375, 390, 430, 760, 770, 1024, 1280, 1440]) {
+        frame.width = String(width); await tick();
+        for (const id of ['one','all','quiz','explore']) {
+          click(id); await tick();
+          ok(d.documentElement.scrollWidth <= frame.clientWidth, 'Overflow at ' + width + ' in ' + id);
+        }
+      }
+      click('one');
+      line('PASS · nine viewport widths from 320 to 1440 px');
+      frame.width = '390';
+      line('Complete');
+    } catch (e) {
+      line('FAIL · ' + e.message + '\n' + e.stack);
+    }
+  };
+</script></html>

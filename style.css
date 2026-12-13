@@ -1,0 +1,189 @@
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+:root {
+  --ink: #142c3d;
+  --slate: #516574;
+  --line: #dce4e8;
+  --teal: #006e64;
+  --mint: #87efd5;
+  font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: #f2f6f7;
+}
+body, h1, h2, h3, p { margin: 0 }
+button, select, input { color: inherit; cursor: pointer; font: inherit; accent-color: var(--teal) }
+button {
+  border: 0; border-radius: 9px; background: none; padding: 0; min-height: 40px;
+  display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600;
+}
+button:hover { background: #e6f3f1 }
+:focus-visible { outline: 3px solid #ea912c; outline-offset: 3px }
+button svg { width: 18px; height: 18px; stroke-linecap: round; stroke-linejoin: round }
+button svg:not([fill]) { fill: none; stroke: currentColor; stroke-width: 1.8 }
+.wrap { width: min(1180px, 94%); margin-inline: auto }
+header { background: white; border-bottom: 1px solid var(--line) }
+.mast, .brand, footer, .toolbar, .tools, .lesson, #result, .directions {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+}
+.mast { min-height: 86px; padding-block: 12px }
+.brand { gap: 12px }
+h1 { font-size: 22px; letter-spacing: -.8px; line-height: 1.1 }
+.brand span { font-size: 13px; color: var(--slate) }
+.plain { padding: 0 8px; color: var(--slate) }
+.seg { display: flex; background: #eef3f5; padding: 4px; gap: 4px; border-radius: 12px }
+.seg button { flex: 1; white-space: nowrap; padding: 0 18px; border-radius: 8px; color: var(--slate); min-height: 36px }
+.seg button[aria-pressed=true] { background: white; color: var(--ink); box-shadow: 0 1px 4px #18374d24 }
+.modes { margin-left: auto; margin-right: 8px }
+#layout {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, 29%);
+  grid-template-rows: 1fr auto; gap: 19px 22px; margin-top: clamp(20px, 4vh, 40px);
+}
+aside, .lesson, .view {
+  background: white; border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: 0 3px 10px #16334b05, 0 1px 2px #16334b05;
+}
+aside { grid-row: 1 / 3; grid-column: 2; padding: 25px 26px; align-self: stretch }
+.label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 9px }
+select {
+  display: block; width: 100%; height: 47px; border: 1px solid #bdcdd2;
+  border-radius: 10px; padding: 0 12px; background: white;
+}
+#sides { margin-top: 19px }
+.sides button { min-height: 38px; font-size: 14px; padding-inline: 6px }
+.sides span { opacity: .78; font-size: 12px }
+.sides button[aria-pressed=true] { color: #045e58 }
+#pad { padding-top: 21px; margin-top: 24px; border-top: 1px solid var(--line) }
+h2 { font-size: 21px; line-height: 1.25; letter-spacing: -.55px; font-weight: 630 }
+#pad h2 { font-size: 17px }
+.directions { margin: 14px 2px 7px; color: var(--slate); font-size: 13px }
+#keys, #grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px }
+#keys button, #choices button {
+  min-height: 54px; background: #f7f9fa; border: 1px solid var(--line); border-radius: 11px;
+}
+#keys svg { width: 24px; height: 24px }
+#keys button:hover, #choices button:hover { background: #e5f6f2; border-color: #85c2b8 }
+#keys button[aria-pressed=true] { color: white; background: var(--teal); border-color: var(--teal) }
+.tip { font-size: 13px; color: var(--slate); margin-top: 15px }
+.view {
+  display: flex; flex-direction: column; justify-content: space-between; min-width: 0;
+  background: radial-gradient(ellipse at 50% 47%, #1d4053, #0f2537 63%, #0c1f30);
+  color: white; border-color: #0b2334; overflow: hidden;
+}
+.toolbar, .tools { padding: 17px 25px }
+.toolbar { gap: 10px }
+.live, .tag {
+  font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+}
+.live { display: flex; align-items: center; gap: 9px; color: #d2e3eb }
+.live span { width: 7px; height: 7px; border-radius: 50%; background: var(--mint) }
+.views { background: #06182780; border: 1px solid #b9d2de24; padding: 3px; gap: 2px }
+.views button { padding: 0 13px; font-size: 13px; color: #bfced8; min-height: 32px }
+.views svg { width: 13px; height: 13px }
+.views button[aria-pressed=true] { background: #2c4a60; color: white }
+.view button:hover { color: white; background-color: #365569 }
+#single { padding: 9px 3% 24px }
+.caption { display: flex; color: #d6e4ec; text-align: center; font-size: 14px; line-height: 1.6 }
+.caption span { width: 50% }
+.caption b { color: var(--mint); font-size: 12px; margin-left: 5px; letter-spacing: .5px }
+canvas { display: block; width: 100%; aspect-ratio: 860 / 250; height: auto }
+#gazeName { text-align: center; font-size: 18px; letter-spacing: -.25px; font-weight: 560 }
+.tools {
+  border-top: 1px solid #e2ffff24; font-size: 14px; background: #0819294d;
+  padding-block: 10px; color: #d2e3eb; gap: 6px;
+}
+.tools label { display: flex; align-items: center; cursor: pointer; gap: 9px; min-height: 40px }
+input[type=checkbox] { width: 17px; height: 17px; accent-color: #7ce7cd; margin: 0 }
+#reset { font-weight: 500; padding: 0 6px }
+#grid { padding: 0 18px 16px; gap: 6px }
+#grid button {
+  color: #d6e9ef; background-color: #09213372; border: 1px solid #7196a842;
+  flex-direction: column; gap: 4px; min-width: 0; font-size: 12px; padding: 7px 0;
+}
+#grid button:hover { border-color: var(--mint) }
+#grid button[aria-current=true] { border-color: var(--mint); color: var(--mint); background: #264956 }
+.lesson { padding: 22px 25px; gap: 24px; min-height: 155px; align-items: center }
+.tag { color: var(--teal); margin-bottom: 7px }
+h2+p, dialog p { color: var(--slate); font-size: 15px; margin-top: 8px; max-width: 64ch }
+.action { padding: 0 16px; min-height: 43px; color: white; background: var(--teal); flex-shrink: 0; max-width: 170px }
+.action:hover { background: #00554e }
+#choices { display: flex; flex-wrap: wrap; gap: 8px; width: 100% }
+#choices button { padding: 8px 15px; min-height: 46px; flex: 1 1 30% }
+#result { flex: 1 }
+#reason { white-space: pre-line }
+#feedback[data-wrong=true] { color: #924625 }
+footer { color: var(--slate); font-size: 13px; padding: 15px 2px; margin-bottom: 12px }
+footer button { font-size: 13px; font-weight: 550; white-space: nowrap }
+dialog { max-height: 85dvh; border: none; border-radius: 20px; color: var(--ink); width: min(94%,550px); padding: 28px }
+dialog::backdrop { background: #07192799 }
+dialog h3 { margin-top: 22px; font-size: 17px }
+dialog p { margin-top: 14px }
+dialog ul { padding-left: 20px; font-size: 15px; line-height: 1.85 }
+dialog a { color: var(--teal) }
+.close { float: right; font-size: 26px; width: 40px; font-weight: 400; border: 1px solid var(--line) }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+@media (max-width: 1000px) {
+  #layout { grid-template-columns: minmax(0,1fr) 285px; gap: 14px }
+  aside, .lesson { padding: 19px }
+  #choices button { flex-basis: 120px }
+  .lesson, #result { flex-direction: column; align-items: start; gap: 14px }
+  .toolbar, .tools { padding-inline: 16px }
+  .views button { padding-inline: 9px }
+}
+@media (max-width: 760px) {
+  .mast { min-height: 70px; gap: 9px }
+  .brand { gap: 8px }
+  .brand svg { width: 34px; height: 34px }
+  h1 { font-size: 19px }
+  .brand span { display: none }
+  .modes { margin-right: 0; gap: 0 }
+  .modes button { padding-inline: 10px; font-size: 13px }
+  .plain { font-size: 13px; gap: 4px; padding-inline: 2px }
+  #layout { grid-template-columns: 1fr; gap: 12px; margin-top: 15px }
+  aside { grid-row: auto; grid-column: auto; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 14px }
+  #pad { border: 0; padding: 0; margin: 0 }
+  #pad h2 { font-size: 15px }
+  #keys { gap: 5px }
+  #keys button { min-height: 43px }
+  #keys svg { width: 20px }
+  .tip { display: none }
+  .directions { margin-top: 6px; font-size: 12px }
+  .label { font-size: 14px }
+  .sides button { padding-inline: 0; font-size: 13px }
+  .sides span { display: none }
+  #single { padding-block: 2px 13px }
+  .toolbar, .tools { padding: 9px 14px }
+  .views button { min-height: 34px }
+  .caption { font-size: 12px }
+  .caption b { font-size: 11px }
+  #gazeName { font-size: 16px }
+  .tools, #reset { font-size: 13px }
+  .tools { padding-block: 5px }
+  .live { font-size: 10px; letter-spacing: .8px; gap: 5px }
+  .lesson, aside { padding: 16px }
+  #grid { padding: 3px 7px 10px; gap: 3px }
+  #grid button { font-size: 10px; padding-block: 8px }
+  footer { flex-wrap: wrap; gap: 0 }
+  .lesson h2, #challenge h2 { font-size: 18px }
+  select { padding-inline: 6px; font-size: 14px; text-overflow: ellipsis }
+}
+@media (max-width: 460px) {
+  .mast { flex-wrap: wrap; padding-block: 7px; gap: 4px }
+  .modes { order: 3; flex-basis: 100% }
+  .modes button { min-height: 32px }
+  #choices button { flex-basis: 40%; font-size: 13px; padding: 6px }
+  aside { padding-inline: 12px; gap: 11px; grid-template-columns: minmax(0,1fr) minmax(0,1fr) }
+  select { min-width: 0; padding: 0 2px; font-size: 13px }
+  .toolbar { padding-inline: 10px }
+  .views button { padding-inline: 7px }
+  .live span { display: none }
+  .sides button { font-size: 12px }
+}
+@media (max-width: 360px) {
+  .toolbar, .tools { flex-wrap: wrap; justify-content: center; gap: 3px 10px }
+  aside { grid-template-columns: 1fr }
+  #sides { margin-top: 11px }
+}
+@media (forced-colors: active) {
+  button[aria-pressed=true], button[aria-current=true] { border: 3px solid Highlight !important }
+}
